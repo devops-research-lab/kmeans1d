@@ -82,6 +82,11 @@ jobs:
     - name: Build
       run: python -m build --wheel
 
+    - name: Check ABI tag
+      # Fails if the wheel doesn't have the expected ABI tag.
+      shell: bash
+      run: ls dist/*-${{ matrix.abi }}-*.whl
+
     - name: manylinux
       if: ${{ startsWith(matrix.os, 'ubuntu-') }}
       run: |
